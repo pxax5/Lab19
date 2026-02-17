@@ -63,14 +63,37 @@ void Unit::newTurn(){
 	guard_on = false;
 }
 
+bool Unit::isDead(){
+	if(hp <= 0) return true;
+	else return false;
+}
+
+void Unit::guard(){
+	guard_on = true;
+}
 
 
-/////////////////////////////////////////////////////////////////////////////////////
-//Write function members isDead(), guard(), heal(), beAttacked(), and attack() here//
-/////////////////////////////////////////////////////////////////////////////////////
+int Unit::beAttacked(int oppatk){
+	int damage;
+	if(guard_on) damage = (oppatk - def)/3;
+	else damage = oppatk - def;
+	if(damage < 0) damage = 0;
+	hp -= damage;
+	return damage;
+}
 
+int Unit::attack(Unit &opp){
+	return opp.beAttacked(atk);
+}
 
-
+int Unit::heal(){
+    int heal;
+    if(type == "Monster") heal = rand()%21 + 10;
+    else heal = rand()%16 + 5;
+    if(hp + heal > hpmax) heal = hpmax - hp;
+    hp += heal;
+    return heal;
+}
 void drawScene(char p_action,int p,char m_action,int m){
 	cout << "                                                       \n";
 	if(p_action == 'A'){
